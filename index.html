@@ -3,40 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f6f5e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Horario">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
 <title>Mi horario trabajado</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#e2e0d8;--ac:#2f6f5e;--acx:#fff;--sp:#fde8e6;--spx:#b3261e;--hol:#fff1d6;--holx:#8a5a00;--sel:#d9ece6;--sa:#e3eefb;--sax:#1f5fa8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#efeee9;--mut:#a3a199;--bd:#3a3935;--ac:#6fc2aa;--acx:#10231d;--sp:#3b2321;--spx:#ff9c92;--hol:#3a2f17;--holx:#f2c261;--sel:#23403a;--sa:#1f2d3d;--sax:#8fc1f5}}
-:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#efeee9;--mut:#a3a199;--bd:#3a3935;--ac:#6fc2aa;--acx:#10231d;--sp:#3b2321;--spx:#ff9c92;--hol:#3a2f17;--holx:#f2c261;--sel:#23403a;--sa:#1f2d3d;--sax:#8fc1f5}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top)}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:640px;margin:auto;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}h1{font-size:20px;margin:4px 0 12px}.top,.nav,.acts,.hd,.it{display:flex;align-items:center}.top{gap:10px}.top h1{margin:0}.nav{justify-content:space-between;gap:8px;margin-bottom:10px}.nav b{font-size:18px;text-transform:capitalize}button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer}button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;touch-action:pan-y}.dh{text-align:center;font-size:12px;color:var(--mut);padding:2px}.dh.s{color:var(--spx)}.dh.sb{color:var(--sax)}.d{min-height:98px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 5px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;overflow:hidden}.d.e{visibility:hidden}.d.sun{background:var(--sp);color:var(--spx);border-color:transparent}.d.hol{background:var(--hol);color:var(--holx);border-color:transparent}.d.sat{background:var(--sa);color:var(--sax);border-color:transparent}.d.sel{outline:2px solid var(--ac)}.d .n{font-weight:600;font-size:14px}.d .t{font-size:10px;line-height:1.1;overflow:hidden;text-overflow:ellipsis}.d .h{font-size:11px;font-weight:700;background:var(--sel);border-radius:6px;padding:3px 5px;text-align:center}.d .h small{display:block;font-size:9px;color:var(--mut)}.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.sum div,.ed{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:var(--mut)}.ed{text-align:left;margin-top:8px;border-radius:14px;padding:14px}.ed h2{font-size:16px;margin:0 0 4px}.tag{font-size:13px;margin:0 0 10px;font-weight:600}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}label{display:block;font-size:12px;color:var(--mut)}input[type=time],input[type=number],input[type=text],input[type=date]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}.res{margin:10px 0;font-weight:700}.acts{gap:8px;flex-wrap:wrap}.chk{display:flex;gap:8px;align-items:center;color:var(--tx);margin:10px 0 6px}.note{font-size:12px;color:var(--mut);margin-top:12px}.mrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.mrow button{font-size:14px;padding:6px 12px}.mrow button.on{background:var(--ac);color:var(--acx)}[hidden]{display:none!important}
-.dr{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);background:var(--card);border-right:1px solid var(--bd);transform:translateX(-102%);transition:.25s;z-index:30;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}.dr.open{transform:none}.bk{position:fixed;inset:0;background:#0008;z-index:25;display:none}.bk.open{display:block}.hd{justify-content:space-between;margin-bottom:12px}.hd h2{font-size:16px;margin:0}.dr h3{font-size:14px}.dr select,.dr input[type=number]{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}.fr{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:8px}.ml{display:flex;flex-direction:column;gap:4px}.ml button{display:flex;justify-content:space-between;width:100%;text-transform:capitalize}.ml button.cur{border-color:var(--ac);background:var(--sel)}.it{justify-content:space-between;border-top:1px solid var(--bd);padding:8px 0}.it button{padding:2px 8px;margin-left:6px}
-#ad,#sa{margin-top:16px}#ad .sum,#sa .sum,#ad .row{grid-template-columns:1fr 1fr}#ad select,#sa select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}details summary{cursor:pointer;font-weight:600;padding:8px 0}
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#e2e0d8;--ac:#2f6f5e;--acx:#fff;--sp:#fde8e6;--spx:#b3261e;--hol:#fff1d6;--holx:#8a5a00;--sel:#d9ece6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#efeee9;--mut:#a3a199;--bd:#3a3935;--ac:#6fc2aa;--acx:#10231d;--sp:#3b2321;--spx:#ff9c92;--hol:#3a2f17;--holx:#f2c261;--sel:#23403a}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#efeee9;--mut:#a3a199;--bd:#3a3935;--ac:#6fc2aa;--acx:#10231d;--sp:#3b2321;--spx:#ff9c92;--hol:#3a2f17;--holx:#f2c261;--sel:#23403a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav b{font-size:18px;text-transform:capitalize}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dh{text-align:center;font-size:12px;color:var(--mut);padding:2px 0}
+.dh.s{color:var(--spx)}
+.d{min-height:98px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 5px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;overflow:hidden}
+.d.e{visibility:hidden}
+.d.sun{background:var(--sp);color:var(--spx);border-color:transparent}
+.d.hol{background:var(--hol);color:var(--holx);border-color:transparent}
+.d.sel{outline:2px solid var(--ac)}
+.d .n{font-weight:600;font-size:14px}
+.d .t{font-size:10px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d .h{font-size:11px;font-weight:700;color:var(--tx);background:var(--sel);border-radius:6px;padding:3px 5px;align-self:stretch;text-align:center}
+.d .h small{display:block;font-weight:500;font-size:9px;line-height:1.4;color:var(--mut);margin-bottom:1px}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:10px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}
+.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:var(--mut)}
+.ed{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:8px}
+.ed h2{font-size:16px;margin:0 0 4px}
+.tag{font-size:13px;margin:0 0 10px;font-weight:600}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+label{display:block;font-size:12px;color:var(--mut)}
+input[type=time],input[type=number],input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.res{margin:10px 0;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx);margin:10px 0 6px}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.top h1{margin:0}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(330px,88vw);background:var(--card);color:var(--tx);border-right:1px solid var(--bd);transform:translateX(-102%);transition:transform .25s;z-index:30;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.dr.open{transform:none}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25;display:none}.bk.open{display:block}
+.dr h2{font-size:16px;margin:0}.dr h3{font-size:14px;margin:16px 0 6px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dr select,.dr input[type=number]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);text-transform:capitalize}
+.fr{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:8px}
+.dr .sum{grid-template-columns:1fr 1fr}
+.ml{display:flex;flex-direction:column;gap:4px}
+.ml button{display:flex;justify-content:space-between;text-align:left;width:100%;padding:8px 10px;text-transform:capitalize}
+.ml button.cur{border-color:var(--ac);background:var(--sel)}
+.ml button span:last-child{color:var(--mut);font-size:13px;text-transform:none}
+[hidden]{display:none!important}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.mrow button{font-size:14px;padding:6px 12px}.mrow button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+:root{--sa:#e3eefb;--sax:#1f5fa8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sa:#1f2d3d;--sax:#8fc1f5}}
+:root[data-theme="dark"]{--sa:#1f2d3d;--sax:#8fc1f5}
+.d.sat{background:var(--sa);color:var(--sax);border-color:transparent}.dh.sb{color:var(--sax)}
+.grid{touch-action:pan-y}
+input[type=date]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+#ad{margin-top:16px}#ad .sum{grid-template-columns:1fr 1fr}#ad .sum span{text-transform:capitalize}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
+.it button{padding:2px 8px;margin-left:6px}
+#ad select{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);text-transform:capitalize}
+#ad summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0}
+#sa{margin-top:16px}#sa .sum{grid-template-columns:1fr 1fr}#sa .sum span{text-transform:capitalize}
+#sa select{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);text-transform:capitalize}
+#sa summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><button id="menu" aria-label="Abrir panel">☰</button><h1>Mi horario trabajado</h1></div>
+<div class="top"><button id="menu" aria-label="Abrir o cerrar panel lateral">☰</button><h1>Mi horario trabajado</h1></div>
 <div class="nav"><button id="prev" aria-label="Mes anterior">‹</button><b id="title"></b><button id="next" aria-label="Mes siguiente">›</button></div>
 <div class="mrow"><button id="mt">Seleccionar varios días</button><button id="lv" hidden>L–V del mes</button><button id="lm" hidden>Limpiar</button></div>
 <div class="grid" id="grid"></div>
 <div class="leg"><span><i style="background:var(--sa)"></i>Sábado</span><span><i style="background:var(--sp)"></i>Domingo</span><span><i style="background:var(--hol)"></i>Festivo</span><span><i style="background:var(--sel)"></i>Día con horas</span></div>
-<div class="sum"><div><b id="sTot">0</b><span>Horas del mes</span></div><div><b id="sDias">0</b><span>Días trabajados</span></div><div><b id="sEsp" style="color:var(--spx)">0</b><span>Domingos/festivos</span></div></div>
-<div class="ed" id="ed" hidden><h2 id="edT"></h2><p class="tag" id="edTag"></p><div class="row"><div><label for="ini">Entrada</label><input type="time" id="ini"></div><div><label for="fin">Salida</label><input type="time" id="fin"></div><div><label for="des">Descanso (min)</label><input type="number" id="des" min="0" step="5" value="0"></div></div><div class="res" id="res">0 h</div><label class="chk" id="cfl"><input type="checkbox" id="cf"> Marcar como festivo local/autonómico</label><input type="text" id="cfn" placeholder="Nombre del festivo (opcional)" hidden><div class="acts" style="margin-top:10px"><button class="p" id="save">Guardar</button><button id="del">Borrar horas</button></div></div>
-<section class="ed" id="ad"><h2>Adelanto de guardias</h2><div class="row" style="margin-top:8px"><div><label>Importe (€)</label><input type="number" id="adI" min="0" step="0.01"></div><div><label>Fecha</label><input type="date" id="adF"></div></div><input type="text" id="adN" placeholder="Nota (opcional)" style="margin-top:8px"><div class="acts" style="margin:10px 0"><button class="p" id="adB">Añadir adelanto</button></div><div class="fr"><div><label>Mes</label><select id="adM"></select></div><div><label>Año</label><select id="adY"></select></div></div><div class="sum" id="adT"></div><div id="adL"></div></section>
-<section class="ed" id="sa"><h2>Salario ganado</h2><div class="fr" style="margin-top:8px"><div><label>Mes</label><select id="saM"></select></div><div><label>Año</label><select id="saY"></select></div></div><label>Salario del mes (€)</label><input type="number" id="saI" min="0" step="0.01"><div class="acts" style="margin:10px 0"><button class="p" id="saB">Guardar salario</button><button id="saD">Borrar</button></div><div class="sum" id="saT"></div></section>
-<p class="note">Incluye festivos nacionales, Día de Andalucía, Jueves Santo y Viernes Santo. Puedes añadir festivos locales desde cada día.</p><p class="note" id="sync">Los datos se guardan en este dispositivo.</p>
+<div class="sum">
+<div><b id="sTot">0</b><span>Horas del mes</span></div>
+<div><b id="sDias">0</b><span>Días trabajados</span></div>
+<div><b id="sEsp" style="color:var(--spx)">0</b><span>Días en domingo/festivo</span></div>
+</div>
+<div class="ed" id="ed" hidden>
+<h2 id="edT"></h2>
+<p class="tag" id="edTag"></p>
+<div class="row">
+<div><label for="ini">Entrada</label><input type="time" id="ini"></div>
+<div><label for="fin">Salida</label><input type="time" id="fin"></div>
+<div><label for="des">Descanso (min)</label><input type="number" id="des" min="0" step="5" value="0"></div>
+</div>
+<div class="res" id="res">0 h</div>
+<label class="chk" id="cfl"><input type="checkbox" id="cf"> Marcar como festivo local/autonómico</label>
+<input type="text" id="cfn" placeholder="Nombre del festivo (opcional)" hidden>
+<div class="acts" style="margin-top:10px"><button class="p" id="save">Guardar</button><button id="del">Borrar horas</button></div>
+</div>
+<section class="ed" id="ad">
+<h2>Adelanto de guardias</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><label for="adI">Importe (€)</label><input type="number" id="adI" min="0" step="0.01" inputmode="decimal"></div><div><label for="adF">Fecha</label><input type="date" id="adF"></div></div>
+<input type="text" id="adN" placeholder="Nota (opcional)" style="margin-top:8px">
+<div class="acts" style="margin:10px 0"><button class="p" id="adB">Añadir adelanto</button></div>
+<div class="fr" style="margin-top:4px"><div><label for="adM">Mes</label><select id="adM"></select></div><div><label for="adY">Año</label><select id="adY"></select></div></div>
+<div class="sum" id="adT"></div>
+<div id="adL"></div>
+<details style="margin-top:10px;border-top:1px solid var(--bd)"><summary>Adelantos por mes</summary>
+<div class="ml" id="adMl" style="margin-top:6px"></div></details>
+</section>
+<section class="ed" id="sa">
+<h2>Salario ganado</h2>
+<div class="fr" style="margin-top:8px"><div><label for="saM">Mes</label><select id="saM"></select></div><div><label for="saY">Año</label><select id="saY"></select></div></div>
+<label for="saI">Salario del mes (€)</label><input type="number" id="saI" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+<div class="acts" style="margin:10px 0"><button class="p" id="saB">Guardar salario</button><button id="saD">Borrar</button></div>
+<div class="sum" id="saT"></div>
+<details style="margin-top:10px;border-top:1px solid var(--bd)"><summary>Salario por mes</summary>
+<div class="ml" id="saMl" style="margin-top:6px"></div></details>
+</section>
+<p class="note">Incluye los festivos nacionales, los de Andalucía (Día de Andalucía y Jueves Santo) y el Viernes Santo. Los festivos locales de tu municipio los puedes añadir tú desde cada día.</p>
+<p class="note" id="sync">Los datos se guardan en este dispositivo.</p>
 </main>
-<div class="bk" id="bk"></div><aside class="dr" id="dr"><div class="hd"><h2>Resumen anual</h2><button id="cl">✕</button></div><div class="fr"><div><label>Mes</label><select id="selM"></select></div><div><label>Año</label><select id="selY"></select></div></div><button id="hoy" style="width:100%">Ir a hoy</button><h3 id="anT"></h3><div class="sum" id="an"></div><h3>Horas por mes</h3><div class="ml" id="ml"></div></aside>
+<div class="bk" id="bk"></div>
+<aside class="dr" id="dr" aria-label="Panel lateral">
+<div class="hd"><h2>Buscar y resumen anual</h2><button id="cl" aria-label="Cerrar panel">✕</button></div>
+<div class="fr"><div><label for="selM">Mes</label><select id="selM"></select></div><div><label for="selY">Año</label><select id="selY"></select></div></div>
+<button id="hoy" style="width:100%">Ir a hoy</button>
+<h3 id="anT"></h3>
+<div class="sum" id="an"></div>
+<h3>Horas por mes</h3>
+<div class="ml" id="ml"></div>
+</aside>
 <script>
-const KEY='horario-trabajado-v1';let S={h:{},c:{},a:[],s:{}};try{const r=localStorage.getItem(KEY);if(r)S={h:{},c:{},a:[],s:{},...JSON.parse(r)}}catch(e){}</script>
-<script src="app.js"></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js')</script>
+const KEY='horario-trabajado-v1';
+let S={h:{},c:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S;S.h=S.h||{};S.c=S.c||{}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudQueue()}
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['L','M','X','J','V','S','D'];
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+const cache={};
+function hols(y){
+if(cache[y])return cache[y];
+const o={};
+o[key(y,0,1)]='Año Nuevo';o[key(y,1,28)]='Día de Andalucía';o[key(y,0,6)]='Reyes';o[key(y,4,1)]='Día del Trabajo';o[key(y,7,15)]='Asunción';o[key(y,9,12)]='Fiesta Nacional';o[key(y,10,1)]='Todos los Santos';o[key(y,11,6)]='Constitución';o[key(y,11,8)]='Inmaculada';o[key(y,11,25)]='Navidad';
+const e=easter(y);e.setDate(e.getDate()-3);o[key(y,e.getMonth(),e.getDate())]='Jueves Santo';e.setDate(e.getDate()+1);o[key(y,e.getMonth(),e.getDate())]='Viernes Santo';
+return cache[y]=o}
+function holName(y,m,d){const k=key(y,m,d);return S.c[k]!==undefined?(S.c[k]||'Festivo local'):hols(y)[k]||null}
+const today=new Date();let Y=today.getFullYear(),M=today.getMonth(),sel=null,multi=false;const msel=new Set();
+function calc(a,b,br){if(!a||!b)return 0;const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let t=(h2*60+m2)-(h1*60+m1);if(t<0)t+=1440;t-=(+br||0);return Math.max(0,t)/60}
+const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
+function render(){
+$('title').textContent=MES[M]+' '+Y;
+const g=$('grid');g.innerHTML='';
+DIAS.forEach((d,i)=>{const x=document.createElement('div');x.className='dh'+(i===6?' s':i===5?' sb':'');x.textContent=d;g.appendChild(x)});
+const first=(new Date(Y,M,1).getDay()+6)%7,days=new Date(Y,M+1,0).getDate();
+for(let i=0;i<first;i++){const x=document.createElement('div');x.className='d e';g.appendChild(x)}
+let tot=0,nd=0,esp=0;
+for(let d=1;d<=days;d++){
+const k=key(Y,M,d),dow=(new Date(Y,M,d).getDay()+6)%7,hn=holName(Y,M,d),sun=dow===6,rec=S.h[k];
+const b=document.createElement('button');
+b.className='d'+(hn?' hol':sun?' sun':dow===5?' sat':'')+(sel===k||msel.has(k)?' sel':'');
+let inner='<span class="n">'+d+'</span>';
+if(hn)inner+='<span class="t">'+hn.replace(/</g,'&lt;')+'</span>';else if(sun)inner+='<span class="t">Domingo</span>';else if(dow===5)inner+='<span class="t">Sábado</span>';
+if(rec){const h=calc(rec.i,rec.f,rec.b);inner+='<span class="h"><small>'+rec.i+'<br>'+rec.f+'</small>'+fmt(h)+' h</span>';tot+=h;nd++;if(hn||sun)esp++}
+b.innerHTML=inner;b.onclick=()=>{if(multi){if(msel.has(k))msel.delete(k);else msel.add(k);render();openM()}else{sel=k;render();open(d)}};g.appendChild(b)}
+$('sTot').textContent=fmt(tot);$('sDias').textContent=nd;$('sEsp').textContent=fmt(esp);drawer();adR()}
+function open(d){
+const k=key(Y,M,d),rec=S.h[k]||{},hn=holName(Y,M,d),sun=(new Date(Y,M,d).getDay())===0;
+$('ed').hidden=false;
+$('edT').textContent=d+' de '+MES[M]+' de '+Y;
+$('edTag').textContent=hn?'Festivo: '+hn:sun?'Domingo':'';
+$('edTag').style.color=hn?'var(--holx)':'var(--spx)';
+$('ini').value=rec.i||'';$('fin').value=rec.f||'';$('des').value=rec.b||0;
+$('cfl').hidden=false;const isC=S.c[k]!==undefined;$('cf').checked=isC;$('cfn').hidden=!isC;$('cfn').value=isC?S.c[k]:'';
+upd();$('ed').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function upd(){$('res').textContent='Total: '+fmt(calc($('ini').value,$('fin').value,$('des').value))+' h'}
+['ini','fin','des'].forEach(i=>$(i).addEventListener('input',upd));
+$('cf').onchange=()=>{$('cfn').hidden=!$('cf').checked};
+$('save').onclick=()=>{
+const i=$('ini').value,f=$('fin').value;
+if(multi){if(!msel.size||!i||!f)return;msel.forEach(k=>{S.h[k]={i,f,b:+$('des').value||0}});msel.clear();persist();$('ed').hidden=true;render();return}
+if(!sel)return;
+if(i&&f)S.h[sel]={i,f,b:+$('des').value||0};
+if($('cf').checked)S.c[sel]=$('cfn').value.trim();else delete S.c[sel];
+persist();render();$('ed').hidden=true;sel=null;render()};
+$('del').onclick=()=>{if(multi){msel.forEach(k=>delete S.h[k]);msel.clear();persist();$('ed').hidden=true;render();return}if(!sel)return;delete S.h[sel];persist();$('ed').hidden=true;sel=null;render()};
+$('prev').onclick=()=>{M--;if(M<0){M=11;Y--}$('ed').hidden=true;sel=null;render()};
+$('next').onclick=()=>{M++;if(M>11){M=0;Y++}$('ed').hidden=true;sel=null;render()};
+function drawer(){
+$('selM').value=M;ys($('selY'),Y);
+const per=Array(12).fill(0),dd=Array(12).fill(0);let tot=0,nd=0,sw=0,fw=0;
+for(const k in S.h){if(k.slice(0,4)!=Y)continue;const r=S.h[k],h=calc(r.i,r.f,r.b),m=+k.slice(5,7)-1,dn=+k.slice(8,10);per[m]+=h;dd[m]++;tot+=h;nd++;if(holName(Y,m,dn))fw++;else if(new Date(Y,m,dn).getDay()===0)sw++}
+const hs=new Set(Object.keys(hols(Y)));for(const k in S.c)if(k.slice(0,4)==Y)hs.add(k);
+let dom=0;for(let d=new Date(Y,0,1);d.getFullYear()==Y;d.setDate(d.getDate()+1))if(d.getDay()===0)dom++;
+$('anT').textContent='Resumen de '+Y;
+$('an').innerHTML='<div><b>'+fmt(tot)+'</b><span>Horas del año</span></div><div><b>'+nd+'</b><span>Días trabajados</span></div><div><b style="color:var(--spx)">'+sw+'</b><span>Domingos trabajados</span></div><div><b style="color:var(--holx)">'+fw+'</b><span>Festivos trabajados</span></div><div><b style="color:var(--holx)">'+hs.size+'</b><span>Festivos del año</span></div><div><b style="color:var(--spx)">'+dom+'</b><span>Domingos del año</span></div>';
+$('ml').innerHTML=MES.map((n,i)=>'<button data-m="'+i+'" class="'+(i===M?'cur':'')+'"><span>'+n+'</span><span>'+fmt(per[i])+' h · '+dd[i]+' días</span></button>').join('');
+}
+function tg(f){const o=typeof f==='boolean'?f:!$('dr').classList.contains('open');$('dr').classList.toggle('open',o);$('bk').classList.toggle('open',o)}
+function go(){$('ed').hidden=true;sel=null;render()}
+$('selM').innerHTML=MES.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+$('menu').onclick=()=>tg();$('bk').onclick=()=>tg(false);$('cl').onclick=()=>tg(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
+$('selM').onchange=()=>{M=+$('selM').value;go()};
+$('selY').onchange=()=>{const v=+$('selY').value;if(v>=1900&&v<=2200){Y=v;go()}};
+$('hoy').onclick=()=>{Y=today.getFullYear();M=today.getMonth();go()};
+$('ml').onclick=e=>{const b=e.target.closest('button');if(b){M=+b.dataset.m;go();tg(false)}};
+function openM(){
+if(!msel.size){$('ed').hidden=true;return}
+$('ed').hidden=false;
+$('edT').textContent=msel.size+(msel.size===1?' día seleccionado':' días seleccionados');
+$('edTag').textContent='Se aplicará el mismo horario a todos';$('edTag').style.color='var(--mut)';
+$('cfl').hidden=true;$('cfn').hidden=true;upd()}
+$('mt').onclick=()=>{multi=!multi;msel.clear();sel=null;$('ed').hidden=true;$('mt').classList.toggle('on',multi);$('mt').textContent=multi?'Salir de selección múltiple':'Seleccionar varios días';$('lv').hidden=$('lm').hidden=!multi;render()};
+$('lv').onclick=()=>{const n=new Date(Y,M+1,0).getDate();for(let d=1;d<=n;d++){const w=new Date(Y,M,d).getDay();if(w>0&&w<6)msel.add(key(Y,M,d))}render();openM()};
+$('lm').onclick=()=>{msel.clear();render();openM()};
+let tx=0,ty=0;const gr=$('grid');
+gr.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+gr.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){(dx<0?$('next'):$('prev')).onclick()}},{passive:true});
+let aM=today.getMonth(),aY=today.getFullYear();
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+function adR(){S.a=S.a||[];const pm=aY+'-'+pad(aM+1);let tm=0,tY=0;const l=[],pmn=Array(12).fill(0);
+S.a.forEach((x,i)=>{if(x.d.slice(0,4)==aY){tY+=x.a;pmn[+x.d.slice(5,7)-1]+=x.a;if(x.d.slice(0,7)===pm){tm+=x.a;l.push([x,i])}}});
+l.sort((a,b)=>a[0].d<b[0].d?-1:1);
+$('adT').innerHTML='<div><b>'+eur(tm)+'</b><span>'+MES[aM]+'</span></div><div><b>'+eur(tY)+'</b><span>Año '+aY+'</span></div>';
+$('adL').innerHTML=l.length?l.map(([x,i])=>'<div class="it"><span>'+x.d.slice(8)+'/'+x.d.slice(5,7)+(x.n?' · '+x.n.replace(/</g,'&lt;'):'')+'</span><span><b>'+eur(x.a)+'</b><button data-i="'+i+'" aria-label="Borrar adelanto">✕</button></span></div>').join(''):'<p class="note">Sin adelantos este mes.</p>';
+$('adM').value=aM;ys($('adY'),aY);
+$('adMl').innerHTML=MES.map((n,i)=>'<button data-m="'+i+'" class="'+(i===aM?'cur':'')+'"><span>'+n+'</span><span><b>'+eur(pmn[i])+'</b></span></button>').join('')}
+$('adF').value=key(today.getFullYear(),today.getMonth(),today.getDate());
+$('adB').onclick=()=>{const a=parseFloat($('adI').value),d=$('adF').value;if(!(a>0)||!d)return;S.a=S.a||[];S.a.push({a,d,n:$('adN').value.trim()});aY=+d.slice(0,4);aM=+d.slice(5,7)-1;persist();$('adI').value='';$('adN').value='';adR()};
+$('adL').onclick=e=>{const b=e.target.closest('button');if(b){S.a.splice(+b.dataset.i,1);persist();adR()}};
+$('adM').innerHTML=MES.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+$('adM').onchange=()=>{aM=+$('adM').value;adR()};
+$('adY').onchange=()=>{const v=+$('adY').value;if(v>=1900&&v<=2200){aY=v;adR()}};
+$('adMl').onclick=e=>{const b=e.target.closest('button');if(b){aM=+b.dataset.m;adR()}};
+function ys(s,y){if(![...s.options].some(o=>+o.value===y))s.add(new Option(y,y));s.value=y}
+[$('selY'),$('adY'),$('saY')].forEach(s=>{for(let y=2020;y<=2040;y++)s.add(new Option(y,y))});
+let sM=today.getMonth(),sY=today.getFullYear();
+function saR(){S.s=S.s||{};const pm=sY+'-'+pad(sM+1);let tY=0;const pmn=Array(12).fill(0);
+for(const k in S.s){if(k.slice(0,4)==sY){pmn[+k.slice(5,7)-1]=S.s[k];tY+=S.s[k]}}
+ys($('saY'),sY);$('saM').value=sM;$('saI').value=S.s[pm]!==undefined?S.s[pm]:'';
+$('saT').innerHTML='<div><b>'+eur(pmn[sM])+'</b><span>'+MES[sM]+'</span></div><div><b>'+eur(tY)+'</b><span>Año '+sY+'</span></div>';
+$('saMl').innerHTML=MES.map((n,i)=>'<button data-m="'+i+'" class="'+(i===sM?'cur':'')+'"><span>'+n+'</span><span><b>'+eur(pmn[i])+'</b></span></button>').join('')}
+$('saM').innerHTML=MES.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
+$('saM').onchange=()=>{sM=+$('saM').value;saR()};
+$('saY').onchange=()=>{sY=+$('saY').value;saR()};
+$('saMl').onclick=e=>{const b=e.target.closest('button');if(b){sM=+b.dataset.m;saR()}};
+$('saB').onclick=()=>{const v=parseFloat($('saI').value);if(!(v>=0))return;S.s=S.s||{};S.s[sY+'-'+pad(sM+1)]=v;persist();saR()};
+$('saD').onclick=()=>{S.s=S.s||{};delete S.s[sY+'-'+pad(sM+1)];persist();saR()};
+let cref=null,ctm=null;
+const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function setSync(t){const e=$('sync');if(e)e.textContent=t}
+function cloudQueue(){try{localStorage.setItem(KEY+'-dirty','1')}catch(e){}if(!cref)return;clearTimeout(ctm);ctm=setTimeout(cloudSave,700)}
+async function cloudSave(){if(!cref)return;try{await cref.set({d:JSON.stringify(S)});try{localStorage.removeItem(KEY+'-dirty')}catch(e){}setSync('☁ Guardado en tu cuenta: lo verás igual desde cualquier dispositivo.')}catch(e){setSync('No se ha podido guardar en tu cuenta; queda en este dispositivo.')}}
+function mergeS(a,b){const o={h:{...(b.h||{}),...(a.h||{})},c:{...(b.c||{}),...(a.c||{})},s:{...(b.s||{}),...(a.s||{})},a:[...(a.a||[])]};(b.a||[]).forEach(x=>{if(!o.a.some(y=>y.a===x.a&&y.d===x.d&&y.n===x.n))o.a.push(x)});return o}
+async function initCloud(){
+try{
+if(!window.claude||!claude.use)return;
+const [user,db]=await Promise.all([claude.use('user'),claude.use('db')]);
+if(!user||!db)return;
+const id=await user.id();if(!id)return;
+const ref=db.collection('data/users/'+id).doc('horario');
+const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
+const dirty=lg(KEY+'-dirty')==='1',known=lg(KEY+'-sync')===id;
+if(snap.exists){let c={};try{c=JSON.parse(snap.data().d)||{}}catch(e){}
+S=(dirty||!known)?mergeS(c,S):{h:c.h||{},c:c.c||{},a:c.a||[],s:c.s||{}}}
+S.h=S.h||{};S.c=S.c||{};
+cref=ref;
+try{localStorage.setItem(KEY+'-sync',id);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+await cloudSave();render();saR()
+}catch(e){cref=null;setSync('Datos guardados solo en este dispositivo (sin conexión con tu cuenta).')}
+}
+render();
+saR();
+initCloud();
+</script>
 </body>
 </html>
